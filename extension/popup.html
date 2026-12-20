@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatternX - Dark Pattern Scanner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <img src="icons/icon48.png" alt="PatternX Logo" class="logo-img">
+        <div class="logo-text">
+          <h1>PatternX</h1>
+          <span class="subtitle">CCPA Dark Pattern Scanner</span>
+        </div>
+      </div>
+      <button id="btn-dashboard" class="icon-btn-dash" title="Open Full-Tab Dashboard">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <!-- Target URL Controls -->
+      <div class="scan-tabs">
+        <button id="tab-active-page" class="tab-btn active">Current Page</button>
+        <button id="tab-paste-url" class="tab-btn">Paste URL</button>
+      </div>
+
+      <!-- Mode 1: Active Tab -->
+      <div id="mode-active-tab" class="mode-panel">
+        <div class="url-card">
+          <span class="label">Current Active Page:</span>
+          <div id="active-url" class="url-text">Detecting active page...</div>
+        </div>
+        <button id="btn-scan-active" class="primary-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Scan Active Page</span>
+        </button>
+      </div>
+
+      <!-- Mode 2: Paste URL -->
+      <div id="mode-paste-url" class="mode-panel hidden">
+        <div class="input-card">
+          <input type="text" id="popup-url-input" placeholder="https://example.com/checkout..." autocomplete="off">
+        </div>
+        <button id="btn-scan-pasted" class="primary-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 13 9 20 9"></polyline><path d="M13 2v7h7"></path><path d="M11 22H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8l7 7v13a2 2 0 0 1-2 2h-6"></path></svg>
+          <span>Scan Pasted URL</span>
+        </button>
+      </div>
+
+      <!-- Fast Loading State with Real-Time Stopwatch -->
+      <div id="scan-loading" class="loading-state hidden">
+        <div class="spinner-circle"></div>
+        <div class="loading-info">
+          <p id="loading-status-text">Analyzing DOM & NLP signals...</p>
+          <div class="stopwatch-badge">
+            <span>Elapsed: </span>
+            <strong id="live-timer">0.0s</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="result-card" class="result-card hidden">
+        <div class="risk-indicator">
+          <div id="risk-badge" class="risk-badge low">Low Risk</div>
+          <div class="meta-badges">
+            <span id="scan-speed-badge" class="speed-badge">⚡ 0.4s</span>
+            <span id="pattern-count" class="pattern-count">0 / 13</span>
+          </div>
+        </div>
+
+        <p id="risk-msg" class="risk-msg">Site appears largely compliant with fair consumer design.</p>
+
+        <!-- Detected Patterns Breakdown -->
+        <div class="detected-list-container">
+          <div class="detected-list-header">
+            <h4>CCPA Violations / Evidence</h4>
+            <span id="evidence-summary-count">0 detected</span>
+          </div>
+          <ul id="detected-list" class="detected-list">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <button id="btn-view-report" class="secondary-btn">
+          Open Full-Tab Evidence Report
+        </button>
+      </div>
+
+      <!-- Error Card -->
+      <div id="error-card" class="error-card hidden">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <div class="error-content">
+          <strong id="error-title">Scan Notice</strong>
+          <p id="error-msg">Failed to scan the page.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>PatternX • CCPA Guidelines 2023 Compliant</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

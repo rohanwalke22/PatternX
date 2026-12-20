@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "PatternX - Dark Pattern Detection System",
+  "short_name": "PatternX",
+  "version": "1.1.1",
+  "description": "Scans websites to detect 13 categories of deceptive UI/UX dark patterns based on Indian CCPA Guidelines (2023).",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*",
+    "file://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PatternX Scanner",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "dashboard.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

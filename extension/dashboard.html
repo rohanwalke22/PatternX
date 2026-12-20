@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatternX - Dark Pattern Detection & Analysis Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="icons/icon48.png" alt="PatternX Logo" class="brand-logo">
+        <div class="brand-info">
+          <h2>PatternX</h2>
+          <span>CCPA COMPLIANCE SCANNER</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+          Overview
+        </button>
+        <button class="nav-item" data-view="scan">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          Scan URL
+        </button>
+        <button class="nav-item" data-view="guidelines">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          CCPA 13 Rules
+        </button>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="nav-icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Scan History
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <p>PatternX System v1.1.1</p>
+        <span>Under CCPA Guidelines, 2023</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- VIEW: OVERVIEW/DASHBOARD -->
+      <section id="view-dashboard" class="content-view">
+        <header class="content-header">
+          <div>
+            <h1>System Overview</h1>
+            <p class="subtitle-text">Real-time statistics and metrics of dark pattern detections</p>
+          </div>
+        </header>
+
+        <!-- Metrics Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-icon blue">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <div class="metric-data">
+              <h3 id="stat-total-scanned">0</h3>
+              <p>Total Scanned Sites</p>
+            </div>
+          </div>
+          
+          <div class="metric-card">
+            <div class="metric-icon red">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div class="metric-data">
+              <h3 id="stat-high-risk">0</h3>
+              <p>High Risk Sites Flagged</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-icon green">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div class="metric-data">
+              <h3 id="stat-clean-sites">0</h3>
+              <p>Safe / Low Risk Sites</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-details-grid">
+          <!-- Charts/Distribution Panel -->
+          <div class="details-panel col-span-2">
+            <h2>Risk Distribution Overview</h2>
+            <div class="chart-container">
+              <div class="risk-bar-chart">
+                <div class="bar-segment high" style="width: 0%;" id="chart-high" title="High Risk"></div>
+                <div class="bar-segment medium" style="width: 0%;" id="chart-medium" title="Medium Risk"></div>
+                <div class="bar-segment low" style="width: 0%;" id="chart-low" title="Low Risk"></div>
+              </div>
+              <div class="chart-legends">
+                <div class="legend-item"><span class="color-dot red"></span> High Risk (<span id="legend-high-val">0%</span>)</div>
+                <div class="legend-item"><span class="color-dot yellow"></span> Medium Risk (<span id="legend-medium-val">0%</span>)</div>
+                <div class="legend-item"><span class="color-dot green"></span> Low Risk (<span id="legend-low-val">0%</span>)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action / Summary -->
+          <div class="details-panel">
+            <h2>Welcome to PatternX</h2>
+            <p class="welcome-text">An automated browser-based scanner combining live DOM structure extraction and NLP language heuristics to detect deceptive UI/UX practices under the Indian CCPA Guidelines (2023).</p>
+            <button class="primary-btn pulse-btn" id="btn-quick-scan-nav">Start Scanner Tab</button>
+          </div>
+        </div>
+
+        <!-- Recent Scans List -->
+        <div class="details-panel recent-panel">
+          <h2>Recent Scan Operations</h2>
+          <div class="table-container">
+            <table class="recent-table">
+              <thead>
+                <tr>
+                  <th>Target URL</th>
+                  <th>Risk Rating</th>
+                  <th>Violations</th>
+                  <th>Speed</th>
+                  <th>Completed Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-scans-tbody">
+                <tr>
+                  <td colspan="6" style="text-align: center; color: var(--text-muted);">No scan history found. Submit your first URL to begin.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: SCAN URL -->
+      <section id="view-scan" class="content-view hidden">
+        <header class="content-header">
+          <div>
+            <h1>Scan Website URL</h1>
+            <p class="subtitle-text">Fast DOM inspection and NLP text evaluation within a strict time interval</p>
+          </div>
+        </header>
+
+        <!-- Scanner Form -->
+        <div class="scan-form-card">
+          <div id="backend-status-pill" class="server-status-pill" style="margin-bottom: 14px;">
+            <span class="pulse-dot"></span>
+            <span id="backend-status-text">Checking scanners...</span>
+          </div>
+          <div class="input-group">
+            <div class="input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="scan-url-input" placeholder="Paste website URL (e.g. https://www.amazon.in or https://example.com)..." required autocomplete="off">
+            </div>
+            <button id="btn-start-scan" class="primary-btn">
+              <span>Scan Site URL</span>
+            </button>
+          </div>
+          <!-- Quick Sample Shortcuts -->
+          <div class="sample-tags" style="display:flex; align-items:center; gap:8px; margin-top:12px; font-size:12px; color:var(--text-muted); flex-wrap:wrap;">
+            <span>Quick test:</span>
+            <button class="sample-btn" data-url="https://example.com" style="background:rgba(255,255,255,0.05); border:1px solid var(--border-light); color:#cbd5e1; padding:3px 10px; border-radius:6px; cursor:pointer; font-size:11px;">Clean Site (example.com)</button>
+            <button class="sample-btn" data-url="test_scenarios.html" style="background:rgba(255,255,255,0.05); border:1px solid var(--border-light); color:#cbd5e1; padding:3px 10px; border-radius:6px; cursor:pointer; font-size:11px;">Simulated 13-Pattern Testbed</button>
+          </div>
+        </div>
+
+        <!-- Scanner Loading Panel with Live Timer -->
+        <div id="scanner-loading-panel" class="details-panel hidden">
+          <div class="loading-panel-header">
+            <h2>Scanning Website in Progress...</h2>
+            <div class="dashboard-timer-badge">
+              <span>Elapsed: </span>
+              <strong id="dashboard-live-timer">0.0s</strong>
+            </div>
+          </div>
+          <div class="scanner-console-container">
+            <div class="loader-wave">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="console-logs" id="console-logs">
+              <!-- Logs scroll here in real time -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Evidence Report Panel -->
+        <div id="evidence-report-panel" class="evidence-report-container hidden">
+          
+          <!-- Summary Header -->
+          <div class="report-header-card">
+            <div class="report-meta">
+              <div class="report-badge-row">
+                <div id="report-risk-badge" class="risk-badge high">HIGH RISK</div>
+                <div id="report-speed-badge" class="speed-badge">⚡ 1.2s</div>
+              </div>
+              <h2 id="report-page-title">Website Title</h2>
+              <a href="#" id="report-page-url" target="_blank">https://www.example.com</a>
+              <span id="report-scan-time" class="timestamp">Scanned recently</span>
+              <p id="report-risk-message" class="report-desc-text"></p>
+            </div>
+            <div class="report-score-gauge">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                  <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  <path class="circle" stroke-dasharray="0, 100" id="gauge-score-circle" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="gauge-percentage" id="gauge-score-text">0/13</div>
+              </div>
+              <span>Patterns Found</span>
+            </div>
+          </div>
+
+          <!-- Summary Grid of 13 Rules -->
+          <div class="details-panel">
+            <h2>CCPA 13 Dark Patterns Checklist</h2>
+            <div class="checklist-grid" id="checklist-grid">
+              <!-- Dynamically populated checklist cards -->
+            </div>
+          </div>
+
+          <!-- Evidence Log -->
+          <div class="details-panel">
+            <h2>Detailed Evidence & DOM Selectors</h2>
+            <p class="section-desc">Proof logs showing exact trigger elements, text nodes, and styles parsed by PatternX.</p>
+            <div class="accordion-list" id="evidence-accordion-list">
+              <!-- Dynamically populated accordion panels -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- VIEW: CCPA GUIDELINES (13 RULES) -->
+      <section id="view-guidelines" class="content-view hidden">
+        <header class="content-header">
+          <div>
+            <h1>CCPA Dark Pattern Guidelines, 2023</h1>
+            <p class="subtitle-text">Official definitions and compliance regulations notified by the Central Consumer Protection Authority</p>
+          </div>
+        </header>
+
+        <div class="guideline-grid" id="guidelines-grid-container">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- VIEW: SCAN HISTORY -->
+      <section id="view-history" class="content-view hidden">
+        <header class="content-header">
+          <div>
+            <h1>Scan History Log</h1>
+            <p class="subtitle-text">Review and clear previous diagnostic analysis reports</p>
+          </div>
+          <button class="secondary-btn" id="btn-clear-history">Clear History Log</button>
+        </header>
+
+        <div class="details-panel">
+          <div class="table-container">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Website Title & URL</th>
+                  <th>Overall Risk</th>
+                  <th>Detections</th>
+                  <th>Speed</th>
+                  <th>Date & Time Checked</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-scans-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="scoring.js"></script>
+  <script src="nlp.js"></script>
+  <script src="dashboard.js"></script>
+<script>
+  // Warn when this page is opened by double-click (file://) - it only works as the extension page or via the local server.
+  if (location.protocol === 'file:') {
+    var b = document.createElement('div');
+    b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#7c2d12;color:#fff;font:14px/1.5 Segoe UI,Arial,sans-serif;padding:12px 18px;box-shadow:0 2px 12px rgba(0,0,0,.4)';
+    b.innerHTML = '<b>This page was opened as a plain file, so scanning will not work.</b> ' +
+      'Extract the whole zip first (right-click &rarr; Extract All), then either double-click <b>start_website.bat</b> and use <b>http://localhost:5000</b>, ' +
+      'or load the folder in Chrome/Edge via <b>chrome://extensions &rarr; Load unpacked</b> and open the dashboard from the PatternX icon.';
+    document.body.appendChild(b);
+  }
+</script>
+</body>
+</html>

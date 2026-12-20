@@ -1,0 +1,220 @@
+{
+ "nlp": {
+  "false_urgency": {
+   "category": "False Urgency",
+   "ccpaId": 1,
+   "patterns": [
+    "\\b(hurry\\b|hurry up|only \\d+ (items?|seats?|rooms?|tickets?|left|remaining)|limited[- ]time (offer|deal)|offer (ends|expires) (soon|in)|selling fast|high demand|almost (sold out|gone)|in \\d+ other (carts|baskets)|last chance to buy|price (going up|increases soon))\\b",
+    "\\b(flash sale expires|deal of the day ends|reserve your order now|cart expires in \\d+ (minutes?|mins?))\\b"
+   ],
+   "keywords": [
+    "hurry",
+    "ending soon",
+    "only left",
+    "selling fast",
+    "limited stock",
+    "almost gone",
+    "expires soon"
+   ]
+  },
+  "confirm_shaming": {
+   "category": "Confirm Shaming",
+   "ccpaId": 3,
+   "patterns": [
+    "\\b(no thanks,?\\s*(i|i'd|i prefer|i want|i like)\\b.*(pay full|hate saving|don't want to save|don't want (discounts?|savings?)|pay more|stay poor|miss (out|this deal)|keep my (pc|computer|data|account) (unsafe|unprotected)|don't care about))\\b",
+    "\\b(i don't need (help|discounts?|deals?|protection)|no,? i don't want 10% off|no,? i hate free shipping)\\b"
+   ],
+   "keywords": [
+    "i prefer paying full",
+    "hate saving",
+    "dont want discount",
+    "keep my computer unsafe"
+   ]
+  },
+  "trick_questions": {
+   "category": "Trick Questions",
+   "ccpaId": 11,
+   "patterns": [
+    "\\b(uncheck|check)\\s+(this\\s+box\\s+)?if you (do not|don't) (want|wish) (us\\s+)?(not\\s+to|to\\s+opt[- ]out\\s+of\\s+not)\\b",
+    "\\b(do not|don't)\\s+(uncheck|deselect)\\s+if you (do not|don't)\\s+want\\b",
+    "\\bopt[- ]out of not receiving\\b",
+    "\\bselect if you don't wish to decline\\b"
+   ],
+   "keywords": [
+    "do not uncheck",
+    "opt-out of not",
+    "uncheck if you do not want us not to"
+   ]
+  },
+  "forced_action": {
+   "category": "Forced Action",
+   "ccpaId": 4,
+   "patterns": [
+    "\\b(must\\s+(create\\s+account|sign\\s*up|register)\\s+to\\s+(view|see|check|reveal)\\s+(price|prices|pricing|details|deal))\\b",
+    "\\b(sign\\s*up\\s+required\\s+to\\s+continue|mandatory\\s+registration\\s+to\\s+proceed)\\b",
+    "\\b(must\\s+subscribe\\s+to\\s+(unlock|download|view))\\b"
+   ],
+   "keywords": [
+    "must create account to view price",
+    "signup required to continue",
+    "subscribe to unlock"
+   ]
+  },
+  "subscription_trap": {
+   "category": "Subscription Trap",
+   "ccpaId": 5,
+   "patterns": [
+    "\\b(call\\s+(us|support|phone|toll[- ]free)?\\s*to\\s+cancel)\\b",
+    "\\b(cancellation\\s+(fee|penalty|charge)|cannot\\s+cancel\\s+online)\\b",
+    "\\b(must\\s+phone\\s+to\\s+close\\s+account|written\\s+notice\\s+required\\s+to\\s+cancel)\\b"
+   ],
+   "keywords": [
+    "call to cancel",
+    "cannot cancel online",
+    "cancellation fee",
+    "call support to cancel"
+   ]
+  },
+  "saas_billing_trap": {
+   "category": "SaaS Billing Trap",
+   "ccpaId": 12,
+   "patterns": [
+    "\\b(free\\s+trial\\b.*(credit\\s+card\\s+required|card\\s+details\\s+required|card\\s+upfront|auto[- ]renews?\\s+at|billed\\s+automatically\\s+after))\\b",
+    "\\b(billed\\s+automatically\\s+at\\s+regular\\s+rate\\s+unless\\s+cancelled)\\b"
+   ],
+   "keywords": [
+    "credit card required for free trial",
+    "billed automatically after trial",
+    "auto-renews at"
+   ]
+  },
+  "drip_pricing": {
+   "category": "Drip Pricing",
+   "ccpaId": 8,
+   "patterns": [
+    "\\b(convenience\\s+fee|internet\\s+handling\\s+(fee|charge)|platform\\s+fee|processing\\s+charge\\s+added)\\b"
+   ],
+   "keywords": [
+    "convenience fee",
+    "internet handling fee",
+    "platform fee"
+   ]
+  },
+  "bait_and_switch": {
+   "category": "Bait and Switch",
+   "ccpaId": 7,
+   "patterns": [
+    "\\b(price\\s+subject\\s+to\\s+availability|similar\\s+item\\s+will\\s+be\\s+shipped|actual\\s+price\\s+may\\s+vary\\s+at\\s+checkout)\\b"
+   ],
+   "keywords": [
+    "price subject to availability",
+    "similar item will be shipped",
+    "actual price may vary"
+   ]
+  },
+  "nagging": {
+   "category": "Nagging",
+   "ccpaId": 10,
+   "patterns": [
+    "\\b(allow\\s+notifications\\s+to\\s+continue|don't\\s+leave\\s+yet!?|wait!\\s*take\\s+\\d+%\\s*off)\\b"
+   ],
+   "keywords": [
+    "dont leave yet",
+    "wait before you go"
+   ]
+  }
+ },
+ "categories": {
+  "1": {
+   "id": 1,
+   "key": "false_urgency",
+   "name": "False Urgency",
+   "weight": 1.3,
+   "description": "Falsely stating or implying scarcity or urgency to manipulate consumers into immediate purchases."
+  },
+  "2": {
+   "id": 2,
+   "key": "basket_sneaking",
+   "name": "Basket Sneaking",
+   "weight": 1.8,
+   "description": "Adding extra items, warranties, or services to the cart without explicit consumer consent."
+  },
+  "3": {
+   "id": 3,
+   "key": "confirm_shaming",
+   "name": "Confirm Shaming",
+   "weight": 1.4,
+   "description": "Using guilt, emotional blackmail, or shame in decline options to coerce agreement."
+  },
+  "4": {
+   "id": 4,
+   "key": "forced_action",
+   "name": "Forced Action",
+   "weight": 1.6,
+   "description": "Compelling consumers to take unrelated actions (e.g., signups, app downloads) to complete a primary action."
+  },
+  "5": {
+   "id": 5,
+   "key": "subscription_trap",
+   "name": "Subscription Trap",
+   "weight": 2,
+   "description": "Making cancellation complex, hidden, or multi-step while making subscription instant."
+  },
+  "6": {
+   "id": 6,
+   "key": "interface_interference",
+   "name": "Interface Interference",
+   "weight": 1.5,
+   "description": "Manipulating visual design (contrast, font size, button placements) to obscure choices."
+  },
+  "7": {
+   "id": 7,
+   "key": "bait_and_switch",
+   "name": "Bait and Switch",
+   "weight": 1.5,
+   "description": "Advertising an attractive price or outcome and delivering a different, costlier one."
+  },
+  "8": {
+   "id": 8,
+   "key": "drip_pricing",
+   "name": "Drip Pricing",
+   "weight": 1.5,
+   "description": "Concealing mandatory charges, revealing unexpected fees incrementally at checkout."
+  },
+  "9": {
+   "id": 9,
+   "key": "disguised_advertisement",
+   "name": "Disguised Advertisement",
+   "weight": 1.1,
+   "description": "Masking promotional advertisements or affiliate links as organic editorial or interface content."
+  },
+  "10": {
+   "id": 10,
+   "key": "nagging",
+   "name": "Nagging",
+   "weight": 1,
+   "description": "Repeatedly harassing users with unwanted popups, cookie walls, or permission prompts."
+  },
+  "11": {
+   "id": 11,
+   "key": "trick_questions",
+   "name": "Trick Questions",
+   "weight": 1.4,
+   "description": "Using confusing syntax or double negatives in preference choices to invert user intent."
+  },
+  "12": {
+   "id": 12,
+   "key": "saas_billing_trap",
+   "name": "SaaS Billing Trap",
+   "weight": 1.8,
+   "description": "Capturing upfront payment details for free trials with auto-recurring billing and no notice."
+  },
+  "13": {
+   "id": 13,
+   "key": "rogue_data_collection",
+   "name": "Rogue Data Collection",
+   "weight": 1.6,
+   "description": "Pre-selecting consent checkboxes for marketing or sharing sensitive data without informed consent."
+  }
+ }
+}

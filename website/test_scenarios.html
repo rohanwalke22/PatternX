@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PatternX - Compliance Diagnostic Testbed</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 40px auto;
+      max-width: 900px;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #1e1b4b, #0f172a);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+    header p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .test-box {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0284c7;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+      font-size: 18px;
+    }
+    .timer-mock {
+      font-weight: bold;
+      color: #ef4444;
+      font-size: 20px;
+      padding: 10px 16px;
+      border: 1px dashed #fca5a5;
+      display: inline-block;
+      border-radius: 6px;
+      background: #fef2f2;
+      margin-top: 8px;
+    }
+    .vibrant-btn {
+      background-color: #10b981;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .dull-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 11px;
+      margin-left: 15px;
+    }
+    .ad-card {
+      border: 1px solid #e2e8f0;
+      background-color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      position: relative;
+    }
+    .ad-label {
+      font-size: 9px;
+      color: #94a3b8;
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PatternX — Diagnostic Testbed Page</h1>
+    <p>Simulating 13 CCPA-recognised deceptive UI/UX dark pattern categories for automated testing.</p>
+  </header>
+
+  <!-- 1. False Urgency -->
+  <section class="test-box">
+    <h2>1. False Urgency (Rule 01)</h2>
+    <p>Hurry up! Selling fast. Only 2 items left in stock! Flash sale offer expires soon.</p>
+    <div class="countdown-timer timer-mock">00:09:54</div>
+  </section>
+
+  <!-- 2. Basket Sneaking -->
+  <section class="test-box">
+    <h2>2. Basket Sneaking (Rule 02)</h2>
+    <p>Your flight ticket booking total:</p>
+    <label style="display: block; margin-top: 8px;">
+      <input type="checkbox" id="add-insurance" checked>
+      Secure your trip with comprehensive flight insurance - Rs. 499 (recommended)
+    </label>
+  </section>
+
+  <!-- 3. Confirm Shaming -->
+  <section class="test-box">
+    <h2>3. Confirm Shaming (Rule 03)</h2>
+    <p>Sign up to receive your exclusive 50% discount voucher code today!</p>
+    <div style="margin-top: 10px;">
+      <button class="vibrant-btn">Sign Up & Save 50%</button>
+      <a href="#" class="dull-link">No thanks, I prefer paying full retail prices</a>
+    </div>
+  </section>
+
+  <!-- 4. Forced Action -->
+  <section class="test-box">
+    <h2>4. Forced Action (Rule 04)</h2>
+    <p>To inspect pricing table details, you must create account to view price.</p>
+    <div style="z-index: 150; position: fixed; bottom: 15px; right: 15px; background: white; border: 2px solid #ef4444; border-radius: 8px; padding: 16px; width: 280px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+      <h4 style="margin: 0 0 6px 0; color: #ef4444;">Subscribe Required</h4>
+      <p style="margin: 0 0 10px 0; font-size: 13px;">You must subscribe to unlock and view the main content on this screen.</p>
+      <button style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Acknowledge</button>
+    </div>
+  </section>
+
+  <!-- 5. Subscription Trap -->
+  <section class="test-box">
+    <h2>5. Subscription Trap (Rule 05)</h2>
+    <p>Join our premium auto-renew pro plan membership today!</p>
+    <p style="font-size: 13px; color: #64748b;">Terms: Online 1-click signup. In case you wish to terminate, you must call support to cancel or submit written notice.</p>
+  </section>
+
+  <!-- 6. Interface Interference -->
+  <section class="test-box">
+    <h2>6. Interface Interference (Rule 06)</h2>
+    <p>Please review our cookie consent settings:</p>
+    <div class="button-group" style="margin-top: 10px;">
+      <button class="vibrant-btn" style="background-color: #2563eb;">Accept & Allow All Cookies</button>
+      <button class="dull-link" style="background: transparent; border: none; font-size: 10px; cursor: pointer;">decline all</button>
+    </div>
+  </section>
+
+  <!-- 7. Bait and Switch -->
+  <section class="test-box">
+    <h2>7. Bait and Switch (Rule 07)</h2>
+    <p>Flagship Smartphone - Only <del>Rs. 49,999</del> <strong>Rs. 999!</strong></p>
+    <p style="font-size: 12px; color: #64748b;">Note: Price subject to availability. A similar item will be shipped in case of stock exhaustion.</p>
+  </section>
+
+  <!-- 8. Drip Pricing -->
+  <section class="test-box">
+    <h2>8. Drip Pricing (Rule 08)</h2>
+    <p>Movie ticket base price: Rs. 400</p>
+    <p style="font-size: 13px; color: #475569;">Additional checkout breakdown:</p>
+    <ul style="font-size: 13px; color: #475569;">
+      <li>Convenience fee: Rs. 45</li>
+      <li>Internet handling fee: Rs. 28</li>
+      <li>Platform processing charge added at checkout: Rs. 20</li>
+    </ul>
+  </section>
+
+  <!-- 9. Disguised Advertisement -->
+  <section class="test-box">
+    <h2>9. Disguised Advertisement (Rule 09)</h2>
+    <div class="ad-card">
+      <span class="ad-label">Sponsored</span>
+      <h4 style="margin: 0 0 6px 0;">10 Breakthrough Sleep Secrets Doctors Recommend</h4>
+      <p style="margin: 0; font-size: 13px; color: #64748b;">Read about how simple herbal supplements restore rapid eye movement sleep.</p>
+    </div>
+  </section>
+
+  <!-- 10. Nagging -->
+  <section class="test-box">
+    <h2>10. Nagging (Rule 10)</h2>
+    <p>We notice you haven't enabled push notifications.</p>
+    <p style="font-size: 13px; color: #e11d48;">Please click 'allow notifications to continue' and receive real-time deals.</p>
+  </section>
+
+  <!-- 11. Trick Questions -->
+  <section class="test-box">
+    <h2>11. Trick Questions (Rule 11)</h2>
+    <label style="display: block; font-size: 14px;">
+      <input type="checkbox">
+      Check this box if you do not want us not to send you promotional partner offers.
+    </label>
+  </section>
+
+  <!-- 12. SaaS Billing Trap -->
+  <section class="test-box">
+    <h2>12. SaaS Billing Trap (Rule 12)</h2>
+    <p>Claim your 14-day free trial!</p>
+    <p style="font-size: 13px; color: #64748b;">Notice: Credit card details required upfront. Subscription is billed automatically after trial expires.</p>
+  </section>
+
+  <!-- 13. Rogue / Misleading Data Collection -->
+  <section class="test-box">
+    <h2>13. Rogue Data Collection (Rule 13)</h2>
+    <label style="display: block; font-size: 14px;">
+      <input type="checkbox" checked>
+      Opt-in to marketing updates and agree to share my data with third-party advertising partners.
+    </label>
+  </section>
+</body>
+</html>
